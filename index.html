@@ -3,234 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anaxo.ai - Coming Soon</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>Route Claude Code and Codex requests to the right project and machine | Anaxo</title>
+    <meta name="description" content="Type what you want to work on, and a Claude Code or Codex session opens in the right project folder, on whichever machine holds it. Hosted tier $9/month; join the waitlist.">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
-        }
-
-        body {
-            background: #0a0a0a;
-            color: #ffffff;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-            text-align: center;
-            flex: 1;
-        }
-
-        .logo {
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            background: linear-gradient(45deg, #ff1a1a, #ff6666);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: bold;
-        }
-
-        .main-content {
-            margin-top: 5rem;
-        }
-
-        h1 {
-            font-size: 3rem;
-            margin-bottom: 1.5rem;
-            letter-spacing: 2px;
-        }
-
-        p {
-            color: #cccccc;
-            font-size: 1.2rem;
-            margin-bottom: 3rem;
-            line-height: 1.6;
-        }
-
-        .countdown {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-
-        .countdown-item {
-            background: rgba(255, 26, 26, 0.1);
-            padding: 1.5rem;
-            border-radius: 10px;
-            min-width: 120px;
-            backdrop-filter: blur(5px);
-        }
-
-        .countdown-number {
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: #ff1a1a;
-        }
-
-        .countdown-label {
-            color: #cccccc;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-        }
-
-        .newsletter {
-            margin-top: 3rem;
-        }
-
-        input[type="email"] {
-            padding: 1rem 1.5rem;
-            border: none;
-            border-radius: 25px;
-            width: 300px;
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-            margin-right: 1rem;
-        }
-
-        button {
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: 25px;
-            background: #ff1a1a;
-            color: white;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        button:hover {
-            background: #cc0000;
-            transform: translateY(-2px);
-        }
-
-        .social-links {
-            margin-top: 5rem;
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-        }
-
-        .social-links a {
-            color: #ffffff;
-            font-size: 1.5rem;
-            transition: color 0.3s ease;
-        }
-
-        .social-links a:hover {
-            color: #ff1a1a;
-        }
-
-        @media (max-width: 768px) {
-            .countdown {
-                flex-wrap: wrap;
-            }
-
-            h1 {
-                font-size: 2rem;
-            }
-
-            input[type="email"] {
-                width: 100%;
-                margin-bottom: 1rem;
-            }
-
-            button {
-                width: 100%;
-            }
-        }
-
-        #success-message, #error-message {
-            display: block;
-            margin-top: 5rem;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: #0a0a0a; color: #fff; line-height: 1.6; }
+        .container { max-width: 760px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+        .logo { display: flex; align-items: center; gap: .75rem; font-weight: bold; font-size: 1.2rem; }
+        .logo img { height: 32px; }
+        section { margin-top: 4rem; }
+        h1 { font-size: 2.4rem; line-height: 1.2; margin-top: 4rem; }
+        h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+        h3 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; }
+        p, li, td, th { color: #ccc; font-size: 1.05rem; }
+        p + p { margin-top: 1rem; }
+        .sub { font-size: 1.2rem; margin-top: 1rem; }
+        .note { font-size: .9rem; opacity: .75; margin-top: .75rem; }
+        code { background: rgba(255,255,255,.08); padding: .1rem .35rem; border-radius: 4px; color: #fff; }
+        ol { padding-left: 1.25rem; }
+        li { margin-bottom: .75rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid #222; }
+        th { color: #fff; }
+        td:not(:first-child), th:not(:first-child) { text-align: center; white-space: nowrap; }
+        a { color: #ff6666; }
+        .newsletter { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+        input[type="email"] { padding: 1rem 1.5rem; border: none; border-radius: 25px; flex: 1; min-width: 240px; background: rgba(255,255,255,.1); color: #fff; }
+        button, .cta { padding: 1rem 2rem; border: none; border-radius: 25px; background: #ff1a1a; color: #fff; cursor: pointer; text-decoration: none; display: inline-block; font-size: 1rem; }
+        button:hover, .cta:hover { background: #cc0000; }
+        #success-message, #error-message { margin-top: 1rem; }
     </style>
     <script defer src="https://analytics.trendypeek.com/s.js" data-website-id="4a0a28d2-18b2-4f3d-aab0-8788eb8128a1"></script>
 </head>
 <body>
     <div class="container">
-        <div class="logo">
-            <div class="logo-image"><img src="./images/logo.png"></div>
-            <h1>Anaxo AI</h1>
-        </div>
-        
-        <div class="main-content">
-            <h1>Revolutionizing AI Integration</h1>
-            <p>We're building next-generation tools to harness the power of open-source AI platforms.<br>
-            Launching our private beta soon. Stay tuned!</p>
-            
-            <div class="countdown">
-                <div class="countdown-item">
-                    <div class="countdown-number" id="days">00</div>
-                    <div class="countdown-label">Days</div>
-                </div>
-                <div class="countdown-item">
-                    <div class="countdown-number" id="hours">00</div>
-                    <div class="countdown-label">Hours</div>
-                </div>
-                <div class="countdown-item">
-                    <div class="countdown-number" id="minutes">00</div>
-                    <div class="countdown-label">Minutes</div>
-                </div>
-                <div class="countdown-item">
-                    <div class="countdown-number" id="seconds">00</div>
-                    <div class="countdown-label">Seconds</div>
-                </div>
+        <div class="logo"><img src="./images/logo.png" alt=""> Anaxo</div>
+
+        <h1>Type the request once. It opens in the right project, on the right machine.</h1>
+        <p class="sub">A router for Claude Code and Codex. You say what you want to work on, and it opens a session in the project folder that owns that work, over SSH if the folder lives on another machine.</p>
+
+        <form id="waitlistForm">
+            <div class="newsletter">
+                <input type="email" name="email" placeholder="you@example.com" id="email" required maxlength="254" aria-label="Email">
+                <button>Join the hosted waitlist ($9/month)</button>
             </div>
-            <form id="waitlistForm">
-                <div class="newsletter">
-                    <input type="email" name="email" placeholder="Enter your email for early access" id="email" required maxlength="254">
-                    <button>Notify Me</button>
-                </div>
-                <input type="hidden" name="source" value="agent-router/test-1">
-                <input type="hidden" name="channel" id="channel">
-                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-            </form>
-            <p style="font-size:0.8rem;opacity:0.7">We use your email only to tell you when the hosted tier opens. We delete the list by 1 May 2027.</p>
-            <div id="success-message" style="display: none;"></div>
-            <div id="error-message" style="display: none; color: red;"></div>
+            <input type="hidden" name="source" value="agent-router/test-1">
+            <input type="hidden" name="channel" id="channel">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        </form>
+        <p class="note">We are building this now. One email when the hosted tier opens, nothing before.</p>
+        <div id="success-message" style="display: none;"></div>
+        <div id="error-message" style="display: none; color: #ff6666;"></div>
 
-        </div>
+        <section>
+            <h2>You started brainstorming in your infra repo again</h2>
+            <p>You opened Claude Code to fix a proxy config, and twenty minutes later you're sketching a product idea with an agent that has the wrong rules, the wrong notes and the wrong skills. The folder where that idea belongs is on the desktop at home, not on this laptop.</p>
+            <p>So you copy the conversation, ssh across, <code>cd</code>, start a new session and paste it all back in. Or you don't, and the idea stays stranded in the wrong repo.</p>
+        </section>
 
-        <div class="social-links">
-            <a href="#"><i class="fab fa-twitter"></i></a>
-            <a href="#"><i class="fab fa-github"></i></a>
-            <a href="#"><i class="fab fa-linkedin"></i></a>
-        </div>
+        <section>
+            <h2>One list of your workspaces, then one command</h2>
+            <ol>
+                <li><strong>List your workspaces once.</strong> For each one: a name, its folder, the machine it lives on, and one line on what belongs there.</li>
+                <li><strong>Say what you want to work on.</strong><br><code>alash go "price the hosted tier for the router"</code></li>
+                <li><strong>It opens Claude Code or Codex in that workspace.</strong> If the folder is on another machine, the session opens there over SSH. If the request could belong to two workspaces, it asks you which one.</li>
+            </ol>
+            <p>When a session drifts off topic, one command writes a short handoff brief and opens the right workspace with it, so nothing is lost and no session writes into another project.</p>
+        </section>
+
+        <section>
+            <h2>Free and hosted</h2>
+            <table>
+                <tr><th></th><th>Free (planned)</th><th>Hosted, $9/month</th></tr>
+                <tr><td>Route a request to the right folder on this machine</td><td>yes</td><td>yes</td></tr>
+                <tr><td>Handoff brief when a session drifts</td><td>yes</td><td>yes</td></tr>
+                <tr><td>Workspaces on other machines, over SSH</td><td></td><td>yes</td></tr>
+                <tr><td>Send a request from your phone to the right workspace</td><td></td><td>yes</td></tr>
+                <tr><td>One workspace list shared by all your machines</td><td></td><td>yes</td></tr>
+            </table>
+            <p class="note">The free part is planned as part of <a href="https://alash.app">alash</a>, which is open source (MIT). The hosted tier is what this waitlist is for.</p>
+            <p style="margin-top:1.5rem"><a class="cta" href="#waitlistForm">Join the hosted waitlist ($9/month)</a></p>
+        </section>
+
+        <section>
+            <h2>Questions</h2>
+            <h3>Is it available now?</h3>
+            <p>No. This page is how we decide whether to build the hosted tier. If enough people join, we build it and email you once when it opens.</p>
+            <h3>Does my code go through your servers?</h3>
+            <p>No. Sessions run on your own machines and connect over your own SSH. The hosted service stores your workspace list and passes on the requests you send from your phone.</p>
+            <h3>Which agent CLIs?</h3>
+            <p>Claude Code and Codex, the same two that alash runs.</p>
+            <h3>Who is building it?</h3>
+            <p>The maker of <a href="https://alash.app">alash</a>, the <code>ask</code> and <code>why</code> commands for your shell.</p>
+        </section>
+
+        <p class="note" style="margin-top:4rem">We use your email only to tell you when the hosted tier opens. We delete the list by 1 May 2027. Backup copies expire within six months after that.</p>
     </div>
 
     <script>
-        // Countdown timer
-        const countDownDate = new Date("June 1, 2025 00:00:00").getTime();
-
-        const timer = setInterval(function() {
-            const now = new Date().getTime();
-            const distance = countDownDate - now;
-
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            document.getElementById("days").innerHTML = days.toString().padStart(2, '0');
-            document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
-            document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
-            document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
-
-            if (distance < 0) {
-                clearInterval(timer);
-                document.getElementById("countdown").innerHTML = "LAUNCHED";
-            }
-        }, 1000);
-
         document.getElementById("channel").value = (new URLSearchParams(location.search).get("utm_source") || "")
             .toLowerCase().replace(/[^a-z0-9\/_-]/g, "-").slice(0, 64);
 
@@ -244,7 +114,7 @@
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    document.getElementById("success-message").innerHTML = "Email registered successfully!";
+                    document.getElementById("success-message").textContent = "You're on the list. We'll email you once, when the hosted tier opens.";
                     document.getElementById("success-message").style.display = "block";
                     document.getElementById("error-message").style.display = "none";
                 } else {
