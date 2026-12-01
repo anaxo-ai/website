@@ -184,13 +184,16 @@
                     <div class="countdown-label">Seconds</div>
                 </div>
             </div>
-            <form id="telegramForm">
+            <form id="waitlistForm">
                 <div class="newsletter">
-                    <input type="email" placeholder="Enter your email for early access" id="email">
+                    <input type="email" name="email" placeholder="Enter your email for early access" id="email" required maxlength="254">
                     <button>Notify Me</button>
                 </div>
+                <input type="hidden" name="source" value="agent-router/test-1">
+                <input type="hidden" name="channel" id="channel">
+                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
             </form>
-            <!-- Add this div to your HTML structure -->
+            <p style="font-size:0.8rem;opacity:0.7">We use your email only to tell you when the hosted tier opens. We delete the list by 1 May 2027.</p>
             <div id="success-message" style="display: none;"></div>
             <div id="error-message" style="display: none; color: red;"></div>
 
@@ -227,15 +230,15 @@
             }
         }, 1000);
 
-        document.getElementById("telegramForm").addEventListener("submit", function(e) {
-            e.preventDefault();
-            
-            const message = document.getElementById("email").value;
+        document.getElementById("channel").value = (new URLSearchParams(location.search).get("utm_source") || "")
+            .toLowerCase().replace(/[^a-z0-9\/_-]/g, "-").slice(0, 64);
 
-            fetch("https://api.ziri.app/telegram.php", {
+        document.getElementById("waitlistForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            fetch("https://api.anaxo.ai/waitlist", {
                 method: "POST",
-                headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                body: "message=" + encodeURIComponent(message)
+                body: new URLSearchParams(new FormData(e.target))
             })
             .then(response => response.json())
             .then(data => {
@@ -244,12 +247,16 @@
                     document.getElementById("success-message").style.display = "block";
                     document.getElementById("error-message").style.display = "none";
                 } else {
-                    document.getElementById("error-message").innerHTML = data.error;
+                    document.getElementById("error-message").textContent = data.error;
                     document.getElementById("error-message").style.display = "block";
                     document.getElementById("success-message").style.display = "none";
                 }
             })
-            .catch(error => console.error("Error:", error));
+            .catch(() => {
+                document.getElementById("error-message").textContent = "Something went wrong. Please try again later.";
+                document.getElementById("error-message").style.display = "block";
+                document.getElementById("success-message").style.display = "none";
+            });
         });
     </script>
 </body>
